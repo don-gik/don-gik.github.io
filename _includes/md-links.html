@@ -1,0 +1,11 @@
+{%- capture link_defs -%}
+{% for item in site.data.links %}
+[{{ item[0] }}]: {{ item[1] }}
+{% endfor %}
+{%- endcapture -%}
+{%- capture full_text -%}
+{{ include.text }}
+
+{{ link_defs }}
+{%- endcapture -%}
+{{ full_text | markdownify | replace: '<a href="http', '<a target="_blank" rel="noopener noreferrer" href="http' }}
